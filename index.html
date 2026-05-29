@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miral | Développeuse Web & Mobile</title>
+  <meta name="description" content="Découvrez le portfolio de Miral, étudiante en Licence 3 Conceptrice Développeuse d'Applications. Projets web et mobiles réactifs, terminal interactif et simulateurs d'interfaces.">
+  <meta name="keywords" content="Miral, portfolio, développeur web, développeur mobile, Licence 3, CDA, React Native, Flutter, React, Vue, CSS, JavaScript, France">
+  <meta name="author" content="Miral">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Miral | Développeuse Web & Mobile">
+  <meta property="og:description" content="Découvrez le portfolio de Miral, étudiante en Licence 3 Conceptrice Développeuse d'Applications. Projets web et mobiles, terminal interactif et simulateurs.">
+  <meta property="og:image" content="https://miral.dev/assets/og-image.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#0b0f19',
+            'dark-card': 'rgba(17, 24, 39, 0.6)',
+            primary: '#6366f1',
+            'primary-light': '#818cf8',
+            accent: '#ec4899',
+            'accent-light': '#f472b6',
+            secondary: '#06b6d4',
+            'secondary-light': '#22d3ee',
+          },
+          fontFamily: {
+            sans: ['Outfit', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['Fira Code', 'Consolas', 'Monaco', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-dark text-gray-300 font-sans antialiased overflow-x-hidden selection:bg-primary selection:text-white">
+
+  <!-- Background Decorative Blobs -->
+  <div class="fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-primary/10 blur-[120px] pointer-events-none z-[-1]"></div>
+  <div class="fixed bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-accent/10 blur-[120px] pointer-events-none z-[-1]"></div>
+  <div class="fixed top-[40%] right-[20%] w-[30vw] h-[30vw] rounded-full bg-secondary/5 blur-[100px] pointer-events-none z-[-1]"></div>
+
+  <!-- Header / Navbar -->
+  <header id="app-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#accueil" id="nav-logo" class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 group">
+        <span class="text-primary font-mono">&lt;</span>Miral<span class="text-accent">.dev</span><span class="text-secondary font-mono">/&gt;</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-8">
+        <a href="#accueil" id="link-accueil" class="nav-link text-sm font-medium hover:text-white transition-colors duration-200 active-link">Accueil</a>
+        <a href="#a-propos" id="link-a-propos" class="nav-link text-sm font-medium hover:text-white transition-colors duration-200">À propos</a>
+        <a href="#projets" id="link-projets" class="nav-link text-sm font-medium hover:text-white transition-colors duration-200">Projets</a>
+        <a href="#parcours" id="link-parcours" class="nav-link text-sm font-medium hover:text-white transition-colors duration-200">Parcours</a>
+        <a href="#contact" id="link-contact" class="nav-link text-sm font-medium hover:text-white transition-colors duration-200">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="hidden md:flex items-center">
+        <a href="#contact" id="btn-navbar-cta" class="px-5 py-2.5 rounded-full border border-primary/30 text-sm font-semibold text-white bg-primary/10 hover:bg-primary/20 hover:border-primary transition-all duration-300 shadow-glow-sm">
+          Recrutez-moi
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-toggle" aria-label="Toggle menu" class="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5 z-50 text-white focus:outline-none">
+        <span id="bar-top" class="w-6 h-0.5 bg-white rounded-full transition-all duration-300"></span>
+        <span id="bar-middle" class="w-6 h-0.5 bg-white rounded-full transition-all duration-300"></span>
+        <span id="bar-bottom" class="w-6 h-0.5 bg-white rounded-full transition-all duration-300"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Overlay -->
+    <div id="mobile-nav-overlay" class="fixed inset-0 bg-dark/95 backdrop-blur-lg flex flex-col justify-center items-center gap-8 opacity-0 pointer-events-none transition-all duration-300 md:hidden z-40">
+      <a href="#accueil" id="mlink-accueil" class="mobile-nav-link text-2xl font-bold text-gray-400 hover:text-white transition-colors">Accueil</a>
+      <a href="#a-propos" id="mlink-a-propos" class="mobile-nav-link text-2xl font-bold text-gray-400 hover:text-white transition-colors">À propos</a>
+      <a href="#projets" id="mlink-projets" class="mobile-nav-link text-2xl font-bold text-gray-400 hover:text-white transition-colors">Projets</a>
+      <a href="#parcours" id="mlink-parcours" class="mobile-nav-link text-2xl font-bold text-gray-400 hover:text-white transition-colors">Parcours</a>
+      <a href="#contact" id="mlink-contact" class="mobile-nav-link text-2xl font-bold text-gray-400 hover:text-white transition-colors">Contact</a>
+      <a href="#contact" id="btn-mobile-cta" class="mt-4 px-8 py-3 rounded-full bg-gradient-to-r from-primary to-accent text-white font-bold shadow-glow">
+        Recrutez-moi
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Hero -->
+    <section id="accueil" class="min-h-screen pt-32 pb-20 px-6 flex items-center justify-center relative">
+      <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Side: Slogan & Intro -->
+        <div id="hero-intro" class="lg:col-span-6 flex flex-col gap-6 text-left">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/5 text-emerald-400 text-xs font-semibold uppercase tracking-wider animate-pulse">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Disponible pour Stage / Alternance (L3)
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-none">
+            Salut, je suis <span class="bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">Miral</span>
+          </h1>
+
+          <h2 class="text-2xl sm:text-3xl font-semibold text-gray-400">
+            Développeuse Web &amp; Mobile
+          </h2>
+
+          <p class="text-lg text-gray-400 max-w-xl leading-relaxed">
+            Actuellement en <strong class="text-white font-medium">Licence 3 CDA (Conception &amp; Développement d'Applications)</strong>. 
+            Je combine code propre, interfaces réactives et performances mobiles pour concevoir des applications web et natives mémorables.
+          </p>
+
+          <div class="flex flex-wrap gap-4 mt-4">
+            <a href="#projets" id="btn-hero-projects" class="px-8 py-4 rounded-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-white font-bold transition-all duration-300 shadow-glow transform hover:-translate-y-0.5 flex items-center gap-2">
+              Voir mes projets
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path></svg>
+            </a>
+            
+            <a href="#contact" id="btn-hero-contact" class="px-8 py-4 rounded-full border border-gray-700 bg-dark-card hover:bg-dark hover:border-gray-500 text-white font-bold transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-2">
+              Me contacter
+            </a>
+            
+            <a href="CV_Miral_Dev.pdf" download id="btn-hero-download-cv" class="px-4 py-4 rounded-full border border-dashed border-gray-700 hover:border-secondary text-gray-400 hover:text-white transition-all duration-300 flex items-center justify-center gap-2" title="Télécharger mon CV">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"></path></svg>
+              <span>CV</span>
+            </a>
+          </div>
+
+          <!-- Socials Link -->
+          <div class="flex items-center gap-4 mt-6">
+            <span class="text-xs text-gray-500 uppercase tracking-widest font-mono">Réseaux :</span>
+            <a href="https://github.com/miral-dev" target="_blank" id="hero-social-github" class="w-10 h-10 rounded-full border border-gray-800 bg-dark-card hover:bg-primary/20 hover:border-primary text-gray-400 hover:text-white flex items-center justify-center transition-all duration-300" aria-label="GitHub">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+            </a>
+            <a href="https://linkedin.com/in/miral-dev" target="_blank" id="hero-social-linkedin" class="w-10 h-10 rounded-full border border-gray-800 bg-dark-card hover:bg-accent/20 hover:border-accent text-gray-400 hover:text-white flex items-center justify-center transition-all duration-300" aria-label="LinkedIn">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Side: Terminal Command Console -->
+        <div id="hero-terminal" class="lg:col-span-6 flex flex-col w-full h-[400px] bg-dark-card/60 backdrop-blur-md rounded-2xl border border-gray-800 shadow-2xl relative overflow-hidden group/terminal">
+          <!-- Terminal Header -->
+          <div class="h-11 border-b border-gray-800/80 bg-dark-card/90 px-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#ff5f56] border border-[#e0443e]"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#ffbd2e] border border-[#dea123]"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#27c93f] border border-[#1aab29]"></span>
+            </div>
+            <div class="text-xs font-mono text-gray-500 select-none">miral@portfolio: ~ (bash)</div>
+            <div class="w-12"></div> <!-- Spacer to center the title -->
+          </div>
+
+          <!-- Terminal Content -->
+          <div id="terminal-body" class="p-5 font-mono text-sm overflow-y-auto flex-1 flex flex-col gap-2 scrollbar-thin text-left">
+            <div class="text-primary font-semibold">Miral OS [Version 3.0.0]</div>
+            <div class="text-gray-500">Initialisation de la console en cours... OK.</div>
+            <div class="text-emerald-400">Tapez 'help' pour lister les commandes disponibles ou utilisez les boutons rapides ci-dessous.</div>
+            <div id="terminal-output-container" class="flex flex-col gap-2"></div>
+            
+            <!-- Terminal Current Line -->
+            <div class="flex items-center gap-1.5 mt-auto">
+              <span class="text-accent font-semibold select-none">miral@portfolio:~$</span>
+              <input type="text" id="terminal-input" autocomplete="off" autofocus class="bg-transparent border-none outline-none text-white flex-1 font-mono text-sm caret-primary" aria-label="Terminal input">
+            </div>
+          </div>
+
+          <!-- Terminal Quick Actions Buttons bar -->
+          <div class="p-3 border-t border-gray-800/60 bg-dark-card/40 flex flex-wrap gap-2 items-center justify-center">
+            <span class="text-[10px] font-mono text-gray-500 uppercase tracking-wider select-none">Raccourcis :</span>
+            <button id="term-btn-about" class="px-2.5 py-1 text-xs font-mono rounded bg-primary/10 border border-primary/20 text-primary-light hover:bg-primary/20 hover:border-primary transition-all">about</button>
+            <button id="term-btn-skills" class="px-2.5 py-1 text-xs font-mono rounded bg-accent/10 border border-accent/20 text-accent-light hover:bg-accent/20 hover:border-accent transition-all">skills</button>
+            <button id="term-btn-projects" class="px-2.5 py-1 text-xs font-mono rounded bg-secondary/10 border border-secondary/20 text-secondary-light hover:bg-secondary/20 hover:border-secondary transition-all">projects</button>
+            <button id="term-btn-clear" class="px-2.5 py-1 text-xs font-mono rounded bg-gray-800/40 border border-gray-700 text-gray-400 hover:bg-gray-800 hover:text-white transition-all">clear</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 2: About & Skills Dashboard -->
+    <section id="a-propos" class="py-24 px-6 max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-xs uppercase tracking-widest text-primary font-bold font-mono mb-2">Qui suis-je ?</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold text-white">À Propos &amp; Compétences</p>
+        <div class="w-16 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Biography Card -->
+        <div id="about-bio-card" class="lg:col-span-5 bg-dark-card/40 border border-gray-800/60 rounded-3xl p-8 flex flex-col gap-6 backdrop-blur-sm justify-between shadow-lg">
+          <div class="flex flex-col gap-4 text-left">
+            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"></path></svg>
+              Mon Profil
+            </h3>
+            <p class="text-gray-400 leading-relaxed text-sm">
+              Passionnée par la technologie depuis mes premières lignes de code au lycée, j'ai choisi de me spécialiser dans le développement d'applications logicielles. Aujourd'hui en Licence 3 CDA, j'apprends à structurer des projets complexes et à concevoir des architectures robustes.
+            </p>
+            <p class="text-gray-400 leading-relaxed text-sm">
+              Pour moi, le <strong class="text-primary-light">développement web</strong> et le <strong class="text-accent-light">développement mobile</strong> ne sont pas deux mondes séparés, mais complémentaires. J'aime créer des ponts entre eux à travers des Progressive Web Apps (PWA) interactives et des applications mobiles hybrides performantes.
+            </p>
+            <p class="text-gray-400 leading-relaxed text-sm">
+              Je suis rigoureuse, autonome et toujours curieuse de découvrir de nouvelles technologies pour repousser mes limites.
+            </p>
+          </div>
+
+          <!-- Quick facts -->
+          <div class="grid grid-cols-2 gap-4 border-t border-gray-800/80 pt-6 mt-4">
+            <div class="flex flex-col text-left">
+              <span class="text-[10px] text-gray-500 font-mono uppercase">Diplôme Visé</span>
+              <span class="text-sm font-semibold text-white">L3 CDA (Bac+3)</span>
+            </div>
+            <div class="flex flex-col text-left">
+              <span class="text-[10px] text-gray-500 font-mono uppercase">Localisation</span>
+              <span class="text-sm font-semibold text-white">France (Disponible)</span>
+            </div>
+            <div class="flex flex-col text-left">
+              <span class="text-[10px] text-gray-500 font-mono uppercase">Spécialité</span>
+              <span class="text-sm font-semibold text-white">Fullstack &amp; Cross-Platform</span>
+            </div>
+            <div class="flex flex-col text-left">
+              <span class="text-[10px] text-gray-500 font-mono uppercase">Intérêts</span>
+              <span class="text-sm font-semibold text-white">UX/UI, Clean Arch, DevOps</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Skills Dashboard Card -->
+        <div id="about-skills-card" class="lg:col-span-7 bg-dark-card/40 border border-gray-800/60 rounded-3xl p-8 backdrop-blur-sm shadow-lg flex flex-col justify-between">
+          <div class="flex flex-col gap-6 text-left">
+            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+              <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m11.142 0L21.75 12l-4.179-2.25M12 5.25L15 12l-3 6.75m0-13.5L9 12l3 6.75"></path></svg>
+              Dashboard de Compétences
+            </h3>
+
+            <!-- Skill tabs navigation -->
+            <div class="flex border-b border-gray-800/60 gap-4 mb-4 select-none">
+              <button id="skill-tab-web" class="skill-tab-btn pb-2 text-sm font-mono font-medium border-b-2 border-primary text-white" data-category="web">Web Front</button>
+              <button id="skill-tab-mobile" class="skill-tab-btn pb-2 text-sm font-mono font-medium border-b-2 border-transparent text-gray-500 hover:text-white" data-category="mobile">Mobile App</button>
+              <button id="skill-tab-backend" class="skill-tab-btn pb-2 text-sm font-mono font-medium border-b-2 border-transparent text-gray-500 hover:text-white" data-category="backend">Backend &amp; DB</button>
+              <button id="skill-tab-tools" class="skill-tab-btn pb-2 text-sm font-mono font-medium border-b-2 border-transparent text-gray-500 hover:text-white" data-category="tools">Outils &amp; DevOps</button>
+            </div>
+
+            <!-- Skills List Grid -->
+            <div id="skills-display-container" class="grid grid-cols-1 sm:grid-cols-2 gap-5 min-h-[220px]">
+              <!-- Loaded via JavaScript to keep it highly dynamic and interactive -->
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 mt-6 border-t border-gray-800/80 pt-4 text-xs text-gray-500 font-mono">
+            <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 21l8.982-11.761a1 1 0 00-.761-1.58H14.5l.813-5.096L6.332 14.404a1 1 0 00.761 1.58h4.72z"></path></svg>
+            Cliquez sur les onglets pour voir mes compétences et spécialités en détail.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Projects (Web & Mobile Simulators) -->
+    <section id="projets" class="py-24 bg-dark-card/10 border-y border-gray-900 px-6">
+      <div class="max-w-7xl mx-auto">
+        
+        <div class="text-center mb-12">
+          <h2 class="text-xs uppercase tracking-widest text-accent font-bold font-mono mb-2">Portfolio d'applications</h2>
+          <p class="text-3xl sm:text-4xl font-extrabold text-white">Mes Réalisations</p>
+          <div class="w-16 h-1 bg-gradient-to-r from-accent to-secondary mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <!-- Filter buttons -->
+        <div class="flex justify-center gap-4 mb-12 select-none">
+          <button id="filter-btn-all" class="project-filter-btn px-6 py-2 rounded-full text-sm font-medium border border-accent bg-accent/15 text-white shadow-glow-sm" data-filter="all">Tous</button>
+          <button id="filter-btn-web" class="project-filter-btn px-6 py-2 rounded-full text-sm font-medium border border-gray-800 text-gray-400 hover:text-white hover:border-gray-600 transition-all" data-filter="web">Web</button>
+          <button id="filter-btn-mobile" class="project-filter-btn px-6 py-2 rounded-full text-sm font-medium border border-gray-800 text-gray-400 hover:text-white hover:border-gray-600 transition-all" data-filter="mobile">Mobile</button>
+        </div>
+
+        <!-- Projects Container Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          
+          <!-- PROJECT 1: EcoRide (Web Browser Simulator) -->
+          <div class="project-card flex flex-col gap-6 text-left" data-category="web">
+            <h3 class="text-2xl font-bold text-white flex items-center gap-2">
+              <span class="text-primary font-mono text-lg">01.</span> EcoRide
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono border border-primary/20 bg-primary/5 text-primary-light">Web App</span>
+            </h3>
+            
+            <!-- Browser Mock Simulator -->
+            <div class="w-full rounded-2xl border border-gray-800 bg-dark/80 overflow-hidden shadow-2xl relative group/mock transition-all hover:border-gray-700/80">
+              <div class="h-9 border-b border-gray-850 bg-dark-card/90 px-4 flex items-center gap-6">
+                <!-- Browser Controls -->
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+                </div>
+                <!-- Browser Search / Address Bar -->
+                <div class="flex-1 max-w-sm h-6 rounded bg-gray-900 border border-gray-800 flex items-center justify-center text-[10px] font-mono text-gray-500 select-none truncate px-3">
+                  https://ecoride.miral.dev/carpool
+                </div>
+                <div class="w-10"></div> <!-- Spacer to align -->
+              </div>
+              
+              <!-- Screen content -->
+              <div class="aspect-[16/10] bg-[#0c101c] p-6 relative overflow-hidden select-none flex flex-col justify-between">
+                <!-- Embedded mini UI representing EcoRide app -->
+                <div class="flex items-center justify-between border-b border-gray-800/60 pb-3">
+                  <div class="flex items-center gap-1.5 font-bold text-xs text-white">
+                    <span class="w-2 h-2 bg-emerald-400 rounded-full"></span> EcoRide
+                  </div>
+                  <div class="flex gap-2 text-[8px] font-mono text-gray-500">
+                    <span>Trajets</span> <span>Profil</span> <span>Créer +</span>
+                  </div>
+                </div>
+                
+                <div class="my-auto flex flex-col gap-3">
+                  <h4 class="text-sm font-semibold text-white leading-tight">Covoiturage écologique &amp; responsable</h4>
+                  <p class="text-[10px] text-gray-400 max-w-xs">Trouvez des trajets quotidiens à empreinte carbone minimale avec calcul de CO₂ évité en temps réel.</p>
+                  
+                  <!-- Form illustration inside browser -->
+                  <div class="grid grid-cols-3 gap-2 bg-dark-card/85 p-3 rounded-lg border border-gray-800/80">
+                    <div class="flex flex-col text-left gap-0.5">
+                      <span class="text-[6px] text-gray-500 font-mono">DÉPART</span>
+                      <span class="text-[8px] font-bold text-white truncate">Paris, FR</span>
+                    </div>
+                    <div class="flex flex-col text-left gap-0.5">
+                      <span class="text-[6px] text-gray-500 font-mono">ARRIVÉE</span>
+                      <span class="text-[8px] font-bold text-white truncate">Lyon, FR</span>
+                    </div>
+                    <div class="h-6 mt-1 flex items-center justify-center rounded bg-primary text-[8px] font-bold text-white">
+                      Rechercher
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between border-t border-gray-800/60 pt-3 text-[8px] font-mono text-gray-500">
+                  <span>© 2026 EcoRide Inc.</span>
+                  <span class="text-emerald-400">★ 4.9 (120 avis)</span>
+                </div>
+              </div>
+            </div>
+            
+            <p class="text-gray-400 text-sm">
+              Plateforme complète de covoiturage quotidien avec gestion des réservations, géocodage, filtres par type de véhicule et tableau de bord de statistiques écologiques de l'utilisateur.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 text-xs font-mono rounded bg-gray-800/40 border border-gray-700 text-gray-300">React.js</span>
+              <span class="px-2.5 py-1 text-xs font-mono rounded bg-gray-800/40 border border-gray-700 text-gray-300">Node.js</span>
+              <span class="px-2.5 py-1 text-xs font-mono rounded bg-gray-800/40 border border-gray-700 text-gray-300">MongoDB</span>
+              <span class="px-2.5 py-1 text-xs font-mono rounded bg-gray-800/40 border border-gray-700 text-gray-300">Leaflet Map</span>
+            </div>
+            
+            <button id="btn-project-ecoride" class="project-details-trigger text-xs font-mono text-primary-light hover:text-primary font-bold self-start flex items-center gap-1.5 transition-colors" data-project-id="ecoride">
+              <span>VOIR LES DETAILS DU PROJET</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"></path></svg>
+            </button>
+          </div>
+
+          <!-- PROJECT 2: FitTrack (Mobile iPhone Simulator) -->
+          <div class="project-card flex flex-col gap-6 text-left" data-category="mobile">
+            <h3 class="text-2xl font-bold text-white flex items-center gap-2">
+              <span class="text-accent font-mono text-lg">02.</span> FitTrack
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono border border-accent/20 bg-accent/5 text-accent-light">Mobile App</span>
+            </h3>
+
+            <!-- iPhone Mock Simulator -->
+            <div class="w-64 mx-auto rounded-[40px] border-[10px] border-gray-800 bg-black overflow-hidden shadow-2xl relative group/mock aspect-[9/19] flex-shrink-0 transition-all hover:border-gray-700/80">
+              <!-- Notch -->
+              <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-28 h-5 bg-black rounded-b-2xl z-30 flex items-center justify-around px-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-gray-900"></span>
+                <span class="w-8 h-1 rounded-full bg-gray-900"></span>
+              </div>
+              
+              <!-- Screen Content Area -->
+              <div class="w-full h-full bg-[#0d0e14] p-5 pt-8 pb-4 relative overflow-hidden select-none flex flex-col justify-between">
+                <!-- Status bar -->
+                <div class="flex items-center justify-between text-[7px] font-mono text-gray-500 mb-2">
+                  <span>19:42</span>
+                  <div class="flex gap-1.5">
+                    <span>WiFi</span> <span>100%</span>
+                  </div>
+                </div>
+
+                <!-- App Header -->
+                <div class="flex items-center justify-between mt-2">
+                  <div class="flex flex-col text-left">
+                    <span class="text-[7px] text-gray-500 font-mono">BONJOUR MIRAL</span>
+                    <span class="text-[10px] font-bold text-white">Restez Active !</span>
+                  </div>
+                  <div class="w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center text-[7px] font-bold text-accent">M</div>
+                </div>
+
+                <!-- Ring Progress Dashboard Graphic -->
+                <div class="my-auto py-2 flex flex-col items-center gap-2">
+                  <div class="w-24 h-24 rounded-full border-[8px] border-accent/10 border-t-accent border-r-accent flex items-center justify-center relative shadow-inner">
+                    <div class="flex flex-col items-center justify-center">
+                      <span class="text-xs font-extrabold text-white">7,842</span>
+                      <span class="text-[5px] text-gray-500 font-mono">PAS</span>
+                    </div>
+                  </div>
+                  <span class="text-[7px] text-accent font-semibold font-mono">OBJECTIF 78% COMPLÉTÉ</span>
+                </div>
+
+                <!-- Grid metric cards inside iPhone -->
+                <div class="grid grid-cols-2 gap-2 mb-2">
+                  <div class="bg-dark-card/85 p-2 rounded-lg border border-gray-800/80 text-left">
+                    <span class="text-[5px] text-gray-500 font-mono">CALORIES</span>
+                    <span class="text-[8px] font-bold text-white block">458 kcal</span>
+                  </div>
+                  <div class="bg-dark-card/85 p-2 rounded-lg border border-gray-800/80 text-left">
+                    <span class="text-[5px] text-gray-500 font-mono">TEMPS ACTIF</span>
+                    <span class="text-[8px] font-bold text-white block">45 min</span>
+                  </div>
+                </div>
+
+                <!-- Bottom Tab Nav inside iPhone -->
+                <div class="border-t border-gray-800/60 pt-2 flex justify-around text-[6px] font-mono text-gray-500">
+                  <span class="text-accent font-bold">Dash</span>
+                  <span>Activités</span>
+                  <span>Défis</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-gray-400 text-sm">
+              Application mobile de suivi de condition physique et de santé intégrant l'API du podomètre de l'appareil, de superbes graphiques de progression et un volet social de défis entre amis.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 text-xs font-mono rounded bg-gray-800/40 border border-gray-700 text-gray-300">React Native</span>
+              <span class="px-2.5 py-1 text-xs font-mono rounded bg-gray-800/40 border border-gray-700 text-gray-300">Expo Go</span>
+              <span class="px-2.5 py-1 text-xs font-mono rounded bg-gray-800/40 border border-gray-700 text-gray-300">ChartKit</span>
+              <span class="px-2.5 py-1 text-xs font-mono rounded bg-gray-800/40 border border-gray-700 text-gray-300">SQLite</span>
+            </div>
+
+            <button id="btn-project-fittrack" class="project-details-trigger text-xs font-mono text-accent-light hover:text-accent font-bold self-start flex items-center gap-1.5 transition-colors" data-project-id="fittrack">
+              <span>VOIR LES DETAILS DU PROJET</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"></path></svg>
+            </button>
+          </div>
+
+          <!-- PROJECT 3: EduConnect (Web Browser Simulator) -->
+          <div class="project-card flex flex-col gap-6 text-left" data-category="web">
+            <h3 class="text-2xl font-bold text-white flex items-center gap-2">
+              <span class="text-primary font-mono text-lg">03.</span> EduConnect
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono border border-primary/20 bg-primary/5 text-primary-light">Web App</span>
+            </h3>
+            
+            <!-- Browser Mock Simulator -->
+            <div class="w-full rounded-2xl border border-gray-800 bg-dark/80 overflow-hidden shadow-2xl relative group/mock transition-all hover:border-gray-700/80">
+              <div class="h-9 border-b border-gray-850 bg-dark-card/90 px-4 flex items-center gap-6">
+                <!-- Browser Controls -->
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+                </div>
+                <!-- Browser Search / Address Bar -->
+                <div class="flex-1 max-w-sm h-6 rounded bg-gray-900 border border-gray-800 flex items-center justify-center text-[10px] font-mono text-gray-500 select-none truncate px-3">
+                  https://educonnect.miral.dev/dashboard
+                </div>
+                <div class="w-10"></div>
+              </div>
+              
+              <!-- Screen content -->
+              <div class="aspect-[16/10] bg-[#0b0c16] p-6 relative overflow-hidden select-none flex flex-col justify-between">
+                <!-- Embedded mini UI representing EduConnect app -->
+                <div class="flex items-center justify-between border-b border-gray-800/60 pb-3">
+                  <div class="flex items-center gap-1.5 font-bold text-xs text-white">
+                    <span class="w-2.5 h-2.5 bg-indigo-500 rounded flex items-center justify-center text-[8px]">E</span> EduConnect
+                  </div>
+                  <div class="flex gap-2 text-[8px] font-mono text-gray-500">
+                    <span class="text-white">Classes</span> <span>Notes</span> <span>Calendrier</span>
+                  </div>
+                </div>
+                
+                <div class="my-auto flex gap-4">
+                  <!-- Sidebar -->
+                  <div class="w-16 h-20 rounded bg-dark-card/60 border border-gray-850 p-1.5 flex flex-col gap-1.5">
+                    <div class="h-2 rounded bg-primary/20 w-8"></div>
+                    <div class="h-1.5 rounded bg-gray-800 w-10"></div>
+                    <div class="h-1.5 rounded bg-gray-800 w-12"></div>
+                  </div>
+                  <!-- Content body -->
+                  <div class="flex-1 flex flex-col gap-2">
+                    <span class="text-[10px] font-bold text-white text-left block">Espace Licence 3 - Informatique</span>
+                    <!-- Row elements inside dashboard -->
+                    <div class="bg-dark-card/90 border border-gray-800/80 rounded p-2 flex items-center justify-between">
+                      <div class="flex flex-col text-left gap-0.5">
+                        <span class="text-[6px] text-gray-500">PROCHAIN DEVOIR</span>
+                        <span class="text-[8px] font-semibold text-white">Architecture REST en Node.js</span>
+                      </div>
+                      <span class="text-[6px] font-mono px-1 rounded bg-[#ff5f56]/10 text-[#ff5f56] border border-[#ff5f56]/20">28 mai</span>
+                    </div>
+                    <div class="bg-dark-card/90 border border-gray-800/80 rounded p-2 flex items-center justify-between">
+                      <div class="flex flex-col text-left gap-0.5">
+                        <span class="text-[6px] text-gray-500">DERNIÈRE NOTE</span>
+                        <span class="text-[8px] font-semibold text-white">Projet Flutter - ZenMind</span>
+                      </div>
+                      <span class="text-[7px] font-bold text-emerald-400">18.5 / 20</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between border-t border-gray-800/60 pt-3 text-[8px] font-mono text-gray-500">
+                  <span>Accès Sécurisé Enseignants / Étudiants</span>
+                  <span>Portail L3-CDA</span>
+                </div>
+              </div>
+            </div>
+            
+            <p class="text-gray-400 text-sm">
+              Espace numérique de travail pour écoles supérieures comprenant la distribution des devoirs, une messagerie instantanée en temps réel et un système de saisie et consultation des bulletins scolaires.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 text-xs font-mono rounded bg-gray-800/40 border border-gray-700 text-gray-300">Vue.js 3</span>
+              <span class="px-2.5 py-1 text-xs font-mono rounded bg-gray-800/40 border border-gray-700 text-gray-300">Firebase Auth</span>
+              <span class="px-2.5 py-1 text-xs font-mono rounded bg-gray-800/40 border border-gray-700 text-gray-300">Cloud Firestore</span>
+              <span class="px-2.5 py-1 text-xs font-mono rounded bg-gray-800/40 border border-gray-700 text-gray-300">TailwindCSS</span>
+            </div>
+            
+            <button id="btn-project-educonnect" class="project-details-trigger text-xs font-mono text-primary-light hover:text-primary font-bold self-start flex items-center gap-1.5 transition-colors" data-project-id="educonnect">
+              <span>VOIR LES DETAILS DU PROJET</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"></path></svg>
+            </button>
+          </div>
+
+          <!-- PROJECT 4: ZenMind (Mobile iPhone Simulator) -->
+          <div class="project-card flex flex-col gap-6 text-left" data-category="mobile">
+            <h3 class="text-2xl font-bold text-white flex items-center gap-2">
+              <span class="text-accent font-mono text-lg">04.</span> ZenMind
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono border border-accent/20 bg-accent/5 text-accent-light">Mobile App</span>
+            </h3>
+
+            <!-- iPhone Mock Simulator -->
+            <div class="w-64 mx-auto rounded-[40px] border-[10px] border-gray-800 bg-black overflow-hidden shadow-2xl relative group/mock aspect-[9/19] flex-shrink-0 transition-all hover:border-gray-700/80">
+              <!-- Notch -->
+              <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-28 h-5 bg-black rounded-b-2xl z-30 flex items-center justify-around px-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-gray-900"></span>
+                <span class="w-8 h-1 rounded-full bg-gray-900"></span>
+              </div>
+              
+              <!-- Screen Content Area -->
+              <div class="w-full h-full bg-[#0a0715] p-5 pt-8 pb-4 relative overflow-hidden select-none flex flex-col justify-between">
+                <!-- Status bar -->
+                <div class="flex items-center justify-between text-[7px] font-mono text-gray-500 mb-2">
+                  <span>19:42</span>
+                  <div class="flex gap-1.5">
+                    <span>WiFi</span> <span>100%</span>
+                  </div>
+                </div>
+
+                <!-- App Header -->
+                <div class="flex flex-col text-center mt-2 gap-1">
+                  <span class="text-[12px] font-bold text-white">ZenMind</span>
+                  <span class="text-[6px] text-[#b3a4f8] font-mono uppercase tracking-widest">Respirez &amp; Relâchez</span>
+                </div>
+
+                <!-- Audio visualization or central sphere inside app -->
+                <div class="my-auto flex flex-col items-center gap-3">
+                  <!-- Floating gradient blob mimicking meditation circle -->
+                  <div class="w-20 h-20 rounded-full bg-gradient-to-r from-accent/50 to-secondary/30 blur-[2px] animate-pulse flex items-center justify-center">
+                    <div class="w-12 h-12 rounded-full border border-white/20 bg-dark-card/40 flex items-center justify-center">
+                      <!-- Tiny play icon -->
+                      <svg class="w-4 h-4 text-white fill-white ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                    </div>
+                  </div>
+                  <span class="text-[7px] text-gray-400 font-mono">MÉDITATION GUIDÉE : 12 MIN</span>
+                </div>
+
+                <!-- Playlist cards inside iPhone -->
+                <div class="flex flex-col gap-1.5 mb-2">
+                  <div class="bg-dark-card/65 p-2 rounded border border-gray-900 flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-secondary/35"></span>
+                    <div class="flex flex-col text-left">
+                      <span class="text-[6px] font-bold text-white">Vagues de l'Océan</span>
+                      <span class="text-[4px] text-gray-500">Ambiance Relaxante • 30 min</span>
+                    </div>
+                  </div>
+                  <div class="bg-dark-card/65 p-2 rounded border border-gray-900 flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-[#27c93f]/25"></span>
+                    <div class="flex flex-col text-left">
+                      <span class="text-[6px] font-bold text-white">Pluie Tempête</span>
+                      <span class="text-[4px] text-gray-500">Bruit Blanc • 45 min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Tab Nav inside iPhone -->
+                <div class="border-t border-gray-900 pt-2 flex justify-around text-[6px] font-mono text-gray-500">
+                  <span class="text-[#b3a4f8] font-bold">Méditer</span>
+                  <span>Musique</span>
+                  <span>Sommeil</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-gray-400 text-sm">
+              Application mobile de méditation et de bien-être développée sous Flutter, offrant des lecteurs de sons relaxants, des séances de respiration guidées par animation rythmée et un minuteur.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 text-xs font-mono rounded bg-gray-800/40 border border-gray-700 text-gray-300">Flutter</span>
+              <span class="px-2.5 py-1 text-xs font-mono rounded bg-gray-800/40 border border-gray-700 text-gray-300">Dart</span>
+              <span class="px-2.5 py-1 text-xs font-mono rounded bg-gray-800/40 border border-gray-700 text-gray-300">Provider State</span>
+              <span class="px-2.5 py-1 text-xs font-mono rounded bg-gray-800/40 border border-gray-700 text-gray-300">Audiosplayers</span>
+            </div>
+
+            <button id="btn-project-zenmind" class="project-details-trigger text-xs font-mono text-accent-light hover:text-accent font-bold self-start flex items-center gap-1.5 transition-colors" data-project-id="zenmind">
+              <span>VOIR LES DETAILS DU PROJET</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"></path></svg>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 4: Academic Journey & School Projects Timeline -->
+    <section id="parcours" class="py-24 px-6 max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-xs uppercase tracking-widest text-secondary font-bold font-mono mb-2">Mon cheminement</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold text-white">Mon Parcours Académique</p>
+        <div class="w-16 h-1 bg-gradient-to-r from-secondary to-primary mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <!-- Timeline visual list -->
+      <div id="timeline-container" class="relative max-w-3xl mx-auto border-l-2 border-gray-800/80 pl-8 flex flex-col gap-12 text-left">
+        
+        <!-- Timeline Item 1 -->
+        <div class="timeline-item relative group">
+          <!-- Timeline Bullet Node -->
+          <div class="absolute top-1.5 left-[-41px] w-5 h-5 rounded-full border-4 border-dark bg-secondary group-hover:scale-125 transition-transform duration-300 shadow-glow-sm"></div>
+          
+          <div class="flex flex-col gap-2">
+            <span class="text-xs font-mono font-bold text-secondary">2025 - Actuel (En cours)</span>
+            <h3 class="text-xl font-bold text-white group-hover:text-secondary-light transition-colors">Licence 3 Conceptrice Développeuse d'Applications (CDA)</h3>
+            <span class="text-sm font-semibold text-gray-400">Université / École Supérieure, France</span>
+            <p class="text-gray-500 text-sm mt-1 leading-relaxed">
+              Spécialisation dans la conception et le développement de architectures applicatives. Apprentissage approfondi de la modélisation UML/UP, du développement fullstack avancé (Node, React, Flutter), de l'architecture des bases de données SQL/NoSQL et des méthodes agiles.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 2 -->
+        <div class="timeline-item relative group">
+          <div class="absolute top-1.5 left-[-41px] w-5 h-5 rounded-full border-4 border-dark bg-primary group-hover:scale-125 transition-transform duration-300 shadow-glow-sm"></div>
+          
+          <div class="flex flex-col gap-2">
+            <span class="text-xs font-mono font-bold text-primary">Janvier - Mai 2026</span>
+            <h3 class="text-xl font-bold text-white group-hover:text-primary-light transition-colors">Projet d'Études Majeur : Hub Éco-Mobilité</h3>
+            <span class="text-sm font-semibold text-gray-400">Projet tuteuré universitaire</span>
+            <p class="text-gray-500 text-sm mt-1 leading-relaxed">
+              Conception de A à Z d'un système distribué comprenant une application mobile Flutter de covoiturage géolocalisé et un tableau de bord web d'administration en React et Node.js. Rédaction du cahier des charges, modélisation de la base de données, implémentation et tests automatisés.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 3 -->
+        <div class="timeline-item relative group">
+          <div class="absolute top-1.5 left-[-41px] w-5 h-5 rounded-full border-4 border-dark bg-accent group-hover:scale-125 transition-transform duration-300 shadow-glow-sm"></div>
+          
+          <div class="flex flex-col gap-2">
+            <span class="text-xs font-mono font-bold text-accent">2023 - 2025</span>
+            <h3 class="text-xl font-bold text-white group-hover:text-accent-light transition-colors">DUT / BUT Informatique (Bac+2)</h3>
+            <span class="text-sm font-semibold text-gray-400">IUT Informatique, France</span>
+            <p class="text-gray-500 text-sm mt-1 leading-relaxed">
+              Acquisition de solides bases scientifiques et techniques en informatique : algorithmique et structures de données, programmation orientée objet (C++, Java), bases de données relationnelles, systèmes et réseaux d'entreprise, et technologies web de base.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 4 -->
+        <div class="timeline-item relative group">
+          <div class="absolute top-1.5 left-[-41px] w-5 h-5 rounded-full border-4 border-dark bg-gray-600 group-hover:scale-125 transition-transform duration-300"></div>
+          
+          <div class="flex flex-col gap-2">
+            <span class="text-xs font-mono font-bold text-gray-500">Avril - Juin 2025</span>
+            <h3 class="text-xl font-bold text-white group-hover:text-gray-300 transition-colors">Stage de Fin de Cycle BUT Informatique</h3>
+            <span class="text-sm font-semibold text-gray-400">Agence de services numériques, France</span>
+            <p class="text-gray-500 text-sm mt-1 leading-relaxed">
+              Développement d'un module d'enquête interne responsive pour une grande entreprise publique. Utilisation de Vue.js et Express pour simplifier la saisie d'avis et leur consolidation visuelle sous forme de graphiques interactifs pour la direction RH.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 5: High-fidelity Contact Form -->
+    <section id="contact" class="py-24 px-6 bg-dark-card/20 border-t border-gray-900">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-xs uppercase tracking-widest text-primary font-bold font-mono mb-2">Une opportunité ?</h2>
+          <p class="text-3xl sm:text-4xl font-extrabold text-white">Me Contacter &amp; Échanger</p>
+          <div class="w-16 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch max-w-5xl mx-auto">
+          
+          <!-- Contact Details / Info Card -->
+          <div id="contact-info-card" class="lg:col-span-5 bg-dark-card/40 border border-gray-800/60 rounded-3xl p-8 flex flex-col justify-between backdrop-blur-sm shadow-lg text-left">
+            <div class="flex flex-col gap-6">
+              <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12.75 3.03v.568c0 .334.148.65.405.864l4.038 3.348a1.125 1.125 0 01.375 1.015v5.107m-5.424 2.122l.75-2.25m-.75 2.25L8.25 16.5m.001 0a2.25 2.25 0 01-2.247-2.118L5.25 9.75M12 3.03c.564 0 1.11.115 1.61.321m-1.61-.321a9.03 9.03 0 00-6 2.015M12 3.03V21m0-17.97a8.97 8.97 0 016 3.038M12 21a9.03 9.03 0 01-6-2.015m6 2.015a9.03 9.03 0 006-2.015m-6 2.015V12"></path></svg>
+                Coordonnées
+              </h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Vous cherchez une étudiante rigoureuse en Licence 3 CDA pour un stage ou une alternance ? Ou vous souhaitez simplement échanger sur un projet mobile ou web ? Écrivez-moi, je vous répondrai très rapidement.
+              </p>
+
+              <div class="flex flex-col gap-4 mt-4">
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 rounded-full bg-primary/10 border border-primary/20 text-primary flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"></path></svg>
+                  </div>
+                  <div class="flex flex-col">
+                    <span class="text-[10px] text-gray-500 font-mono uppercase">Email</span>
+                    <a href="mailto:miral.dev.contact@gmail.com" class="text-sm font-semibold text-white hover:text-primary transition-colors">miral.dev.contact@gmail.com</a>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 rounded-full bg-accent/10 border border-accent/20 text-accent flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"></path></svg>
+                  </div>
+                  <div class="flex flex-col">
+                    <span class="text-[10px] text-gray-500 font-mono uppercase">Localisation</span>
+                    <span class="text-sm font-semibold text-white">France (Ouverte à la mobilité)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CTA status -->
+            <div class="border-t border-gray-800/80 pt-6 mt-8">
+              <span class="text-emerald-400 font-mono text-xs font-semibold flex items-center gap-2">
+                <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping"></span>
+                Réponse sous 24 à 48 heures.
+              </span>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Form -->
+          <div id="contact-form-container" class="lg:col-span-7 bg-dark-card/40 border border-gray-800/60 rounded-3xl p-8 backdrop-blur-sm shadow-lg flex flex-col text-left">
+            <h3 class="text-xl font-bold text-white mb-6">Envoyez-moi un message</h3>
+            
+            <form id="portfolio-contact-form" class="flex flex-col gap-5">
+              
+              <!-- Input Name -->
+              <div class="form-group flex flex-col gap-1.5 relative">
+                <label for="contact-name" class="text-xs font-mono text-gray-500 uppercase">Nom Complet</label>
+                <input type="text" id="contact-name" name="name" required placeholder="Votre nom" class="w-full px-4 py-3 rounded-xl bg-dark border border-gray-800 focus:border-primary focus:outline-none font-sans text-sm text-white placeholder-gray-600 transition-colors">
+              </div>
+
+              <!-- Input Email -->
+              <div class="form-group flex flex-col gap-1.5 relative">
+                <label for="contact-email" class="text-xs font-mono text-gray-500 uppercase">Adresse Email</label>
+                <input type="email" id="contact-email" name="email" required placeholder="nom@entreprise.com" class="w-full px-4 py-3 rounded-xl bg-dark border border-gray-800 focus:border-primary focus:outline-none font-sans text-sm text-white placeholder-gray-600 transition-colors">
+              </div>
+
+              <!-- Input Subject -->
+              <div class="form-group flex flex-col gap-1.5 relative">
+                <label for="contact-subject" class="text-xs font-mono text-gray-500 uppercase">Sujet de l'échange</label>
+                <input type="text" id="contact-subject" name="subject" required placeholder="Proposition de stage / collaboration..." class="w-full px-4 py-3 rounded-xl bg-dark border border-gray-800 focus:border-primary focus:outline-none font-sans text-sm text-white placeholder-gray-600 transition-colors">
+              </div>
+
+              <!-- Input Message -->
+              <div class="form-group flex flex-col gap-1.5 relative">
+                <label for="contact-message" class="text-xs font-mono text-gray-500 uppercase">Message</label>
+                <textarea id="contact-message" name="message" required rows="4" placeholder="Bonjour Miral, nous aimerions vous rencontrer pour..." class="w-full px-4 py-3 rounded-xl bg-dark border border-gray-800 focus:border-primary focus:outline-none font-sans text-sm text-white placeholder-gray-600 transition-colors resize-none"></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" id="btn-submit-contact" class="w-full mt-2 py-4 rounded-xl bg-gradient-to-r from-primary to-accent hover:from-primary/95 hover:to-accent/95 text-white font-bold transition-all shadow-glow flex items-center justify-center gap-2">
+                <span>Envoyer le message</span>
+                <svg id="submit-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"></path></svg>
+                <div id="submit-loader" class="w-5 h-5 rounded-full border-2 border-white border-t-transparent animate-spin hidden"></div>
+              </button>
+            </form>
+
+            <!-- Success Visual Panel (Hidden by default) -->
+            <div id="contact-success-panel" class="hidden flex-col items-center justify-center text-center gap-4 py-8">
+              <div class="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center animate-bounce shadow-glow-sm">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path></svg>
+              </div>
+              <div class="flex flex-col gap-2">
+                <h4 class="text-xl font-bold text-white">Message Envoyé !</h4>
+                <p class="text-gray-400 text-sm max-w-sm">Merci <span id="success-user-name" class="text-white font-semibold"></span>. Votre message a bien été simulé avec succès. Une notification a été envoyée sur ma console !</p>
+              </div>
+              <button id="btn-success-reset" class="px-5 py-2.5 rounded-lg border border-gray-800 bg-dark hover:bg-gray-800/40 text-xs font-mono font-bold text-gray-400 hover:text-white transition-all mt-4">
+                RENVOYER UN NOUVEAU MESSAGE
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="app-footer" class="border-t border-gray-900 bg-black/40 py-12 px-6 text-center select-none">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-sm font-mono text-gray-500">
+        &lt;Miral.dev/&gt; • Conçu en France
+      </div>
+      
+      <div class="text-xs text-gray-600">
+        © 2026 Miral. Tous droits réservés. Construit avec passion en HTML5, CSS3 &amp; JS pur.
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAILS FULLSCREEN MODAL -->
+  <div id="project-modal" class="fixed inset-0 bg-dark/80 backdrop-blur-md opacity-0 pointer-events-none z-50 transition-opacity duration-300 flex items-center justify-center p-4">
+    <div id="modal-content-card" class="w-full max-w-3xl bg-dark-card border border-gray-800 rounded-3xl p-6 md:p-8 flex flex-col gap-6 shadow-2xl overflow-y-auto max-h-[90vh] scale-95 transition-transform duration-300 relative text-left">
+      <!-- Close Button -->
+      <button id="modal-close-btn" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-dark hover:bg-gray-800 border border-gray-800 hover:border-gray-600 text-gray-400 hover:text-white flex items-center justify-center transition-all" aria-label="Fermer la modale">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+
+      <!-- Modal Body (Injected by JS) -->
+      <div id="modal-body-content" class="flex flex-col gap-6">
+        <!-- Content will be injected dynamically by JavaScript based on the clicked project -->
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
